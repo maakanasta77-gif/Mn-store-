@@ -38,6 +38,7 @@ input,textarea{width:100%;padding:10px;margin:5px 0 10px;border:1px solid #d9c09
 .ord{background:#fff;border-radius:12px;padding:12px;margin:10px 0;font-size:.88rem}
 .wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#fff;border-radius:30px;padding:12px 18px;text-decoration:none;font-weight:600;box-shadow:0 4px 14px #0004}
 footer{background:var(--brown);color:var(--sand);text-align:center;padding:26px 14px;margin-top:30px;font-size:.85rem}
+button.wb{background:#25d366;border-color:#25d366;color:#fff;width:100%;margin-top:6px}button.wb:disabled{opacity:.5}
 @media(max-width:600px){main{padding:16px 10px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:8px}.card h3{font-size:.95rem}.card p{font-size:.74rem}.row{flex-direction:column}.card select{font-size:.8rem;padding:6px}.wa{left:10px;right:auto;bottom:10px;padding:9px 13px;font-size:.8rem}.hero{padding:34px 14px}.logo{font-size:1.35rem}.nav button{padding:6px 10px}#modal .box{width:96%;margin:2vh auto;max-height:96vh;padding:16px}footer{padding-bottom:70px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -46,23 +47,24 @@ footer{background:var(--brown);color:var(--sand);text-align:center;padding:26px 
 <section class="hero"><div class="emo">🤍🖤🍯✨</div><h1>Nasta jaisa Maa banati thi</h1><p>Traditional Tilkut made in small batches with sesame, jaggery and sugar. Fresh, crunchy and delivered to your door.</p><a class="btn" href="#shop">Shop Tilkut</a></section>
 <main id="shop"><div class="chips" id="chips"></div><div id="best"></div><h2 id="ttl">All snacks</h2><div class="grid" id="grid"></div></main>
 <footer><div class="logo">M/N (Maa Ka Nasta)</div><p>Homemade Tilkut, made fresh in small batches.</p></footer>
-<a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp support</a>
+<a class="wa" id="wa" href="https://wa.me/917766985325?text=Hi%20M%2FN%20(Maa%20Ka%20Nasta)%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener">WhatsApp support</a>
 <div id="drawer" onclick="if(event.target===this)this.classList.remove('show')"><aside><button class="x" onclick="drawer.classList.remove('show')">×</button><h2>Your cart</h2><div id="cart"></div></aside></div>
 <div id="modal" onclick="if(event.target===this)this.classList.remove('show')"><div class="box" id="mbox"></div></div>
 <script>
 const $=s=>document.querySelector(s),R=n=>'₹'+n,W=[100,250,500,1000],wl=w=>w==1000?'1 kg':w+' g',CATS=['Tilkut','Kaju Snacks','Elaichi Snacks','Namkeen','Traditional Indian Snacks','Special Combos'];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ld=(k,d)=>{try{return JSON.parse(localStorage[k]||d)}catch{return JSON.parse(d)}},ls=(k,v)=>{try{localStorage[k]=v}catch{}};
-let P=[],CFG={},cat='All',cart=ld('mnc','[]'),mine=ld('mno','[]');
+let P=[],CFG={wa:'917766985325'},cat='All',cart=ld('mnc','[]'),mine=ld('mno','[]');
 const pr=(p,w)=>{const b=p['p'+w];return b>0?Math.round(b*(100-p.discount)/100):0};
 const api=async(u,b)=>{const r=await fetch(u,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||'Something went wrong');return j};
 const kg=g=>+(g/1000).toFixed(2)+' kg',used=id=>cart.filter(i=>i.id==id).reduce((a,i)=>a+i.w*i.q,0);
 const pic=p=>`<div class="pic">${p.discount?`<b class="tag">${p.discount}% OFF</b>`:''}<span>${esc(p.emoji)}</span>${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()" onclick="gal(${p.id})">`:''}</div>`;
 const card=(p,i,k)=>{const ws=W.filter(w=>pr(p,w)&&w<=p.stock),out=!ws.length;return `<div class="card" style="animation-delay:${Math.min(i,8)*50}ms">${pic(p)}<h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>${p.stock>0&&p.stock<=2000?`<div class="low">Only ${kg(p.stock)} left</div>`:''}
 <select id="w${k}${p.id}">${ws.map(w=>`<option value="${w}">${wl(w)} - ${R(pr(p,w))}</option>`).join('')}</select>
-<div class="row"><button class="btn o" ${out?'disabled':''} onclick="add(${p.id},0,'${k}')">Add to Cart</button><button class="btn" ${out?'disabled':''} onclick="add(${p.id},1,'${k}')">${out?'Sold out':'Buy Now'}</button></div></div>`};
+<div class="row"><button class="btn o" ${out?'disabled':''} onclick="add(${p.id},0,'${k}')">Add to Cart</button><button class="btn" ${out?'disabled':''} onclick="add(${p.id},1,'${k}')">${out?'Sold out':'Buy Now'}</button></div><button class="btn wb" ${out?'disabled':''} onclick="waOrder(${p.id},'${k}')">💬 Order on WhatsApp</button></div>`};
 function gal(id){const p=P.find(x=>x.id==id),g=p.gallery||[],L=g.length?(p.image&&!p.image.startsWith('/images/')?[p.image,...g]:g):[p.image];
  modal(`<h2>${esc(p.name)}</h2><img id="gb" src="${esc(L[0])}" alt="${esc(p.name)}" style="width:100%;border-radius:12px;max-height:60vh;object-fit:contain;background:#fff"><div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px">${L.map(x=>`<img src="${esc(x)}" alt="" loading="lazy" style="width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;flex:none" onclick="$('#gb').src=this.src">`).join('')}</div>`)}
+function waOrder(id,k){const p=P.find(x=>x.id==id),w=+$('#w'+k+id).value;if(!p||!w||!CFG.wa)return;window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('Namaste M/N (Maa Ka Nasta)! Main ye order karna chahta/chahti hoon:\n\n'+p.name+'\nPacking: '+wl(w)+'\nQuantity: 1\nPrice: '+R(pr(p,w))+'\n\nMera naam:\nDelivery address:'),'_blank','noopener')}
 function draw(){const list=P.filter(p=>cat==='All'||p.category===cat);
  $('#chips').innerHTML=['All',...CATS.filter(c=>P.some(p=>p.category===c)),...[...new Set(P.map(p=>p.category))].filter(c=>!CATS.includes(c))].map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';draw()">${c}</button>`).join('');
  const best=P.filter(p=>p.featured&&p.stock>0);$('#best').innerHTML=cat==='All'&&best.length?`<h2>Best sellers</h2><div class="grid">${best.map((p,i)=>card(p,i,'b')).join('')}</div>`:'';
@@ -92,5 +94,5 @@ async function showOrders(){modal('<h2>My orders</h2><div id="ol">Loading…</di
  const by={};mine.forEach(o=>(by[o.mobile]??=[]).push(o.ref));let all=[];for(const m in by)try{all=all.concat(await api('/api/track',{mobile:m,refs:by[m]}))}catch{}renderOrders(all)}
 async function trackOne(){try{const l=await api('/api/track',{mobile:$('#tm').value.trim(),refs:[$('#tr').value.trim().toUpperCase()]});if(!l.length)throw new Error('No order found for these details.');if(!mine.some(o=>o.ref===l[0].ref)){mine.push({ref:l[0].ref,mobile:l[0].mobile});ls('mno',JSON.stringify(mine))}renderOrders(l)}catch(e){alert(e.message)}}
 let OL={};function renderOrders(l){OL=Object.fromEntries(l.map(o=>[o.ref,o]));$('#ol').innerHTML=l.length?l.map(o=>{const s=FLOW.indexOf(o.status);return `<div class="ord"><b>${o.ref}</b> · ${R(o.total)} · ${new Date(o.created).toLocaleDateString('en-IN')}<br><span class="pill">${o.status}</span>${o.utr?`<div>UTR: <b>${esc(o.utr)}</b></div>`:''}<div>${o.items.map(i=>`${esc(i.name)} ${wl(i.w)} × ${i.q}`).join('<br>')}</div>${o.status==='Cancelled'?'':`<div style="margin-top:6px;font-size:.78rem">${FLOW.map((f,i)=>`<span style="opacity:${i<=s?1:.35}">${i<=s?'●':'○'} ${f}</span>`).join('<br>')}</div>`}${o.pay_status==='Unpaid'||o.pay_status==='Rejected'?`<button class="btn" style="margin-top:8px" onclick="pay(OL['${o.ref}'])">${o.pay_status==='Rejected'?'Payment not found, pay again':'Complete payment'}</button>`:''}</div>`}).join(''):'<p>No orders yet on this device.</p>'}
-(async()=>{CFG=await api('/api/config');$('#wa').href=`https://wa.me/${CFG.wa}?text=${encodeURIComponent('Hi M/N (Maa Ka Nasta), I need help with my order.')}`;P=await api('/api/products');draw()})();
+(async()=>{try{CFG=await api('/api/config');$('#wa').href=`https://wa.me/${CFG.wa}?text=${encodeURIComponent('Hi M/N (Maa Ka Nasta), I need help with my order.')}`;P=await api('/api/products');draw()}catch(e){$('#grid').innerHTML='<p style="padding:20px">Store server is not reachable right now. Please message us on WhatsApp.</p>'}})();
 </script></body></html>
