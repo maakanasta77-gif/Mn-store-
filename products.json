@@ -1,0 +1,86 @@
+[
+ {
+  "id": 1,
+  "name": "सफेद तिलकुट",
+  "category": "Tilkut",
+  "description": "हल्का, कुरकुरा और पारंपरिक सफेद तिलकुट।",
+  "emoji": "🤍",
+  "image": "images/safed-tilkut.jpg",
+  "gallery": [
+   "images/gallery/safed-tilkut-1.jpg",
+   "images/gallery/safed-tilkut-2.jpg"
+  ],
+  "stock": 20000,
+  "featured": 1,
+  "discount": 0,
+  "p100": 0,
+  "p250": 100,
+  "p500": 200,
+  "p1000": 400
+ },
+ {
+  "id": 2,
+  "name": "काला तिलकुट",
+  "category": "Tilkut",
+  "description": "तिल के गहरे स्वाद वाला खास काला तिलकुट।",
+  "emoji": "🖤",
+  "image": "images/kala-tilkut.jpg",
+  "gallery": [
+   "images/gallery/kala-tilkut-1.jpg",
+   "images/gallery/kala-tilkut-2.jpg",
+   "images/gallery/kala-tilkut-3.jpg",
+   "images/gallery/kala-tilkut-4.jpg",
+   "images/gallery/kala-tilkut-5.jpg"
+  ],
+  "stock": 20000,
+  "featured": 1,
+  "discount": 0,
+  "p100": 0,
+  "p250": 110,
+  "p500": 220,
+  "p1000": 440
+ },
+ {
+  "id": 3,
+  "name": "गुड़ वाला तिलकुट",
+  "category": "Tilkut",
+  "description": "गुड़ की मिठास के साथ देसी स्वाद।",
+  "emoji": "🍯",
+  "image": "images/gud-tilkut.jpg",
+  "gallery": [
+   "images/gallery/gud-tilkut-1.jpg",
+   "images/gallery/gud-tilkut-2.jpg",
+   "images/gallery/gud-tilkut-3.jpg",
+   "images/gallery/gud-tilkut-4.jpg",
+   "images/gallery/gud-tilkut-5.jpg",
+   "images/gallery/gud-tilkut-6.jpg"
+  ],
+  "stock": 20000,
+  "featured": 1,
+  "discount": 0,
+  "p100": 0,
+  "p250": 100,
+  "p500": 200,
+  "p1000": 400
+ },
+ {
+  "id": 4,
+  "name": "चीनी वाला तिलकुट",
+  "category": "Tilkut",
+  "description": "चीनी की मिठास वाला पारंपरिक तिलकुट।",
+  "emoji": "✨",
+  "image": "images/cheeni-tilkut.jpg",
+  "gallery": [
+   "images/gallery/cheeni-tilkut-1.jpg",
+   "images/gallery/cheeni-tilkut-2.jpg",
+   "images/gallery/cheeni-tilkut-3.jpg"
+  ],
+  "stock": 20000,
+  "featured": 1,
+  "discount": 0,
+  "p100": 0,
+  "p250": 95,
+  "p500": 190,
+  "p1000": 380
+ }
+]

@@ -1,0 +1,1 @@
+{"name":"mn-maa-ka-nasta","version":"1.1.0","private":true,"scripts":{"start":"node server.js","dev":"node --env-file=.env server.js","export":"node export-products.js"},"engines":{"node":">=22.13"}}
