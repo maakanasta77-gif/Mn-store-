@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M/N (Maa Ka Nasta) | Homemade Tilkut | तिलकुट</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--cream:#FFF6E5;--sand:#F3E3C3;--brown:#4A2A14;--mid:#7A4B26;--gold:#C8921B;--gold2:#E8B84A}
+*{box-sizing:border-box;margin:0}body{font-family:Poppins,'Noto Sans Devanagari',system-ui,sans-serif;background:var(--cream);color:var(--brown);line-height:1.5}
+h1,h2,h3,.logo{font-family:'Playfair Display','Noto Sans Devanagari',Georgia,serif}button,select,input,textarea{font:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--brown);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo{font-size:1.6rem;font-weight:800;color:var(--gold2)}.logo small{font:500 .7rem Poppins;color:var(--cream);display:block;margin-top:-4px}
+.nav button{background:none;border:1px solid var(--gold);color:var(--cream);padding:7px 12px;border-radius:20px;margin-left:6px;cursor:pointer}
+.nav button:hover{background:var(--gold);color:var(--brown)}
+.hero{background:radial-gradient(circle at 80% 20%,#8a5428,transparent 55%),linear-gradient(135deg,#3a1f0e,#5b3319);color:var(--cream);padding:48px 18px;text-align:center}
+.hero h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.1;max-width:14ch;margin:0 auto 12px}.hero p{max-width:34rem;margin:0 auto 20px;opacity:.9}
+.emo{font-size:2rem;letter-spacing:.6rem;margin-bottom:12px;animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-6px)}}
+.btn{display:inline-block;background:var(--gold);color:#2b1608;border:0;padding:11px 22px;border-radius:26px;font-weight:600;cursor:pointer;text-decoration:none;transition:.2s}.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.o{background:none;border:2px solid var(--gold);color:var(--brown)}.btn[disabled]{opacity:.4;pointer-events:none}
+.offer{background:var(--gold);color:#2b1608;text-align:center;padding:9px;font-weight:600;font-size:.9rem}
+main{max-width:1150px;margin:auto;padding:22px 14px}h2{font-size:1.7rem;margin:22px 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.chips button{white-space:nowrap;border:1px solid var(--mid);background:none;color:var(--brown);padding:7px 15px;border-radius:20px;cursor:pointer}
+.chips .on{background:var(--brown);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 12px #4a2a1422;display:flex;flex-direction:column;gap:6px;animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.card:hover{box-shadow:0 8px 22px #4a2a1433}.card p{font-size:.82rem;color:var(--mid);flex:1}.card h3{font-size:1.1rem}
+.pic{position:relative;aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,var(--sand),#ecc77a);display:grid;place-items:center;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}.pic span{font-size:3.6rem}.tag{z-index:2;position:absolute;top:8px;left:8px;background:#9b1c1c;color:#fff;font-size:.72rem;padding:2px 9px;border-radius:12px}
+.card select{padding:8px;border-radius:8px;border:1px solid #d9c096;background:var(--cream)}.row{display:flex;gap:6px}.row .btn{flex:1;padding:9px 6px;font-size:.85rem}
+.low{font-size:.75rem;color:#9b1c1c}
+#drawer,#modal{position:fixed;inset:0;z-index:40;background:#2b160888;display:none}#drawer.show,#modal.show{display:block}
+#drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--cream);padding:18px;overflow:auto;animation:sl .25s}@keyframes sl{from{transform:translateX(100%)}}
+#modal .box{background:var(--cream);width:min(520px,94%);max-height:90vh;overflow:auto;margin:5vh auto;border-radius:18px;padding:20px;animation:up .25s}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--sand)}.item div:first-child{flex:1;font-size:.9rem}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--mid);background:none;cursor:pointer}.qty b{margin:0 6px}
+.tot{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:600;margin:14px 0}
+input,textarea{width:100%;padding:10px;margin:5px 0 10px;border:1px solid #d9c096;border-radius:10px;background:#fff}
+.x{float:right;background:none;border:0;font-size:1.6rem;cursor:pointer}.center{text-align:center}
+.pill{display:inline-block;background:var(--sand);padding:3px 10px;border-radius:12px;font-size:.78rem;font-weight:600}.note{background:#fff3cd;border-radius:10px;padding:10px;font-size:.85rem;margin:10px 0}
+.ord{background:#fff;border-radius:12px;padding:12px;margin:10px 0;font-size:.88rem}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#fff;border-radius:30px;padding:12px 18px;text-decoration:none;font-weight:600;box-shadow:0 4px 14px #0004}
+footer{background:var(--brown);color:var(--sand);text-align:center;padding:26px 14px;margin-top:30px;font-size:.85rem}
+@media(max-width:600px){main{padding:16px 10px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:8px}.card h3{font-size:.95rem}.card p{font-size:.74rem}.row{flex-direction:column}.card select{font-size:.8rem;padding:6px}.wa{left:10px;right:auto;bottom:10px;padding:9px 13px;font-size:.8rem}.hero{padding:34px 14px}.logo{font-size:1.35rem}.nav button{padding:6px 10px}#modal .box{width:96%;margin:2vh auto;max-height:96vh;padding:16px}footer{padding-bottom:70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="logo">M/N<small>Maa Ka Nasta</small></div><div class="nav"><button onclick="showOrders()">Orders</button><button onclick="openCart()">Cart (<span id="cc">0</span>)</button></div></header>
+<div class="offer">ताज़ा बना तिलकुट · 250g, 500g और 1kg पैकिंग · UPI से सीधा भुगतान</div>
+<section class="hero"><div class="emo">🤍🖤🍯✨</div><h1>Nasta jaisa Maa banati thi</h1><p>Traditional Tilkut made in small batches with sesame, jaggery and sugar. Fresh, crunchy and delivered to your door.</p><a class="btn" href="#shop">Shop Tilkut</a></section>
+<main id="shop"><div class="chips" id="chips"></div><div id="best"></div><h2 id="ttl">All snacks</h2><div class="grid" id="grid"></div></main>
+<footer><div class="logo">M/N (Maa Ka Nasta)</div><p>Homemade Tilkut, made fresh in small batches.</p></footer>
+<a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp support</a>
+<div id="drawer" onclick="if(event.target===this)this.classList.remove('show')"><aside><button class="x" onclick="drawer.classList.remove('show')">×</button><h2>Your cart</h2><div id="cart"></div></aside></div>
+<div id="modal" onclick="if(event.target===this)this.classList.remove('show')"><div class="box" id="mbox"></div></div>
+<script>
+const $=s=>document.querySelector(s),R=n=>'₹'+n,W=[100,250,500,1000],wl=w=>w==1000?'1 kg':w+' g',CATS=['Tilkut','Kaju Snacks','Elaichi Snacks','Namkeen','Traditional Indian Snacks','Special Combos'];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=(k,d)=>{try{return JSON.parse(localStorage[k]||d)}catch{return JSON.parse(d)}},ls=(k,v)=>{try{localStorage[k]=v}catch{}};
+let P=[],CFG={},cat='All',cart=ld('mnc','[]'),mine=ld('mno','[]');
+const pr=(p,w)=>{const b=p['p'+w];return b>0?Math.round(b*(100-p.discount)/100):0};
+const api=async(u,b)=>{const r=await fetch(u,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||'Something went wrong');return j};
+const kg=g=>+(g/1000).toFixed(2)+' kg',used=id=>cart.filter(i=>i.id==id).reduce((a,i)=>a+i.w*i.q,0);
+const pic=p=>`<div class="pic">${p.discount?`<b class="tag">${p.discount}% OFF</b>`:''}<span>${esc(p.emoji)}</span>${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()" onclick="gal(${p.id})">`:''}</div>`;
+const card=(p,i,k)=>{const ws=W.filter(w=>pr(p,w)&&w<=p.stock),out=!ws.length;return `<div class="card" style="animation-delay:${Math.min(i,8)*50}ms">${pic(p)}<h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>${p.stock>0&&p.stock<=2000?`<div class="low">Only ${kg(p.stock)} left</div>`:''}
+<select id="w${k}${p.id}">${ws.map(w=>`<option value="${w}">${wl(w)} - ${R(pr(p,w))}</option>`).join('')}</select>
+<div class="row"><button class="btn o" ${out?'disabled':''} onclick="add(${p.id},0,'${k}')">Add to Cart</button><button class="btn" ${out?'disabled':''} onclick="add(${p.id},1,'${k}')">${out?'Sold out':'Buy Now'}</button></div></div>`};
+function gal(id){const p=P.find(x=>x.id==id),g=p.gallery||[],L=g.length?(p.image&&!p.image.startsWith('/images/')?[p.image,...g]:g):[p.image];
+ modal(`<h2>${esc(p.name)}</h2><img id="gb" src="${esc(L[0])}" alt="${esc(p.name)}" style="width:100%;border-radius:12px;max-height:60vh;object-fit:contain;background:#fff"><div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px">${L.map(x=>`<img src="${esc(x)}" alt="" loading="lazy" style="width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;flex:none" onclick="$('#gb').src=this.src">`).join('')}</div>`)}
+function draw(){const list=P.filter(p=>cat==='All'||p.category===cat);
+ $('#chips').innerHTML=['All',...CATS.filter(c=>P.some(p=>p.category===c)),...[...new Set(P.map(p=>p.category))].filter(c=>!CATS.includes(c))].map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';draw()">${c}</button>`).join('');
+ const best=P.filter(p=>p.featured&&p.stock>0);$('#best').innerHTML=cat==='All'&&best.length?`<h2>Best sellers</h2><div class="grid">${best.map((p,i)=>card(p,i,'b')).join('')}</div>`:'';
+ $('#ttl').textContent=cat==='All'?'All snacks':cat;$('#grid').innerHTML=list.length?list.map((p,i)=>card(p,i,'g')).join(''):'<p>No snacks in this category yet.</p>';
+ $('#cc').textContent=cart.reduce((a,i)=>a+i.q,0)}
+const save=()=>{ls('mnc',JSON.stringify(cart));draw();drawCart()};
+function add(id,buy,k){const w=+$('#w'+k+id).value,x=cart.find(i=>i.id==id&&i.w==w),p=P.find(p=>p.id==id);if(!w||!p||used(id)+w>p.stock)return alert('Sorry, only '+kg(p?p.stock-used(id):0)+' more available.');x?x.q=Math.min(20,x.q+1):cart.push({id,w,q:1});save();buy?checkout():$('#cc').animate([{transform:'scale(1.6)'},{transform:'none'}],300)}
+function lines(){return cart.map(i=>({...i,p:P.find(p=>p.id==i.id)})).filter(i=>i.p&&pr(i.p,i.w))}
+function drawCart(){const L=lines(),t=L.reduce((a,i)=>a+pr(i.p,i.w)*i.q,0);
+ $('#cart').innerHTML=L.length?L.map(i=>`<div class="item"><div><b>${esc(i.p.name)}</b><br>${wl(i.w)} · ${R(pr(i.p,i.w))}</div><div class="qty"><button onclick="qty(${i.id},${i.w},-1)">−</button><b>${i.q}</b><button onclick="qty(${i.id},${i.w},1)">+</button></div><button class="x" onclick="qty(${i.id},${i.w},-99)" aria-label="Remove">🗑</button></div>`).join('')+`<div class="tot"><span>Total</span><span>${R(t)}</span></div><button class="btn" style="width:100%" onclick="checkout()">Checkout</button>`:'<p>Your cart is empty. Add a snack you love.</p>'}
+function qty(id,w,d){const x=cart.find(i=>i.id==id&&i.w==w);if(!x)return;const p=P.find(p=>p.id==id);if(d>0&&p&&used(id)+w>p.stock)return alert('Only '+kg(p.stock)+' available.');x.q=Math.min(20,x.q+d);if(x.q<1)cart=cart.filter(i=>i!==x);save()}
+const openCart=()=>{drawCart();$('#drawer').classList.add('show')};
+const modal=h=>{$('#mbox').innerHTML=`<button class="x" onclick="$('#modal').classList.remove('show')">×</button>`+h;$('#modal').classList.add('show')};
+function checkout(){$('#drawer').classList.remove('show');const L=lines();if(!L.length)return;const t=L.reduce((a,i)=>a+pr(i.p,i.w)*i.q,0),u=ld('mnu','{}');
+ modal(`<h2>Delivery details</h2><p>${L.length} item(s) · <b>${R(t)}</b></p><label>Full name</label><input id="n" value="${esc(u.name)}" autocomplete="name"><label>Mobile number</label><input id="m" value="${esc(u.mobile)}" inputmode="numeric" maxlength="15" autocomplete="tel"><label>Delivery address</label><textarea id="a" rows="3" autocomplete="street-address">${esc(u.address)}</textarea><div id="err" class="low"></div><button class="btn" style="width:100%" onclick="place()">Place order & pay</button>`)}
+let busy=0;async function place(){if(busy)return;busy=1;const u={name:$('#n').value,mobile:$('#m').value,address:$('#a').value};try{const o=await api('/api/orders',{...u,items:lines().map(i=>({id:i.id,w:i.w,q:i.q}))});ls('mnu',JSON.stringify(u));mine.push({ref:o.ref,mobile:o.mobile});ls('mno',JSON.stringify(mine));cart=[];save();pay(o)}catch(e){$('#err').textContent=e.message}busy=0}
+function pay(o){modal(`<h2>Pay ${R(o.total)} by UPI</h2><p>Order <b>${o.ref}</b> <span class="pill">${o.status}</span></p>
+<div class="center"><a class="btn" href="${esc(o.upi)}">Pay Now (GPay, PhonePe, Paytm)</a><p style="margin:12px 0 4px;font-size:.85rem">On a computer? Scan with any UPI app:</p><div id="qr" style="display:inline-block;background:#fff;padding:10px;border-radius:10px"></div>
+<p style="margin-top:8px">UPI ID: <b id="u">${esc(CFG.upi)}</b> <button class="btn o" style="padding:2px 10px" onclick="navigator.clipboard.writeText(CFG.upi)">Copy</button></p></div>
+<div class="note">After paying, enter the UPI transaction ID / UTR from your app. We confirm your order once we see the payment in our account.</div>
+<input id="utr" placeholder="UPI transaction ID / UTR" value="${esc(o.utr)}"><div id="err" class="low"></div><button class="btn" style="width:100%" onclick="utr('${o.ref}','${o.mobile}')">Submit payment details</button>`);
+ if(window.QRCode)new QRCode($('#qr'),{text:o.upi,width:170,height:170});else $('#qr').style.display='none'}
+async function utr(ref,mobile){if(busy)return;busy=1;try{done(await api('/api/orders/pay',{ref,mobile,utr:$('#utr').value.trim()}))}catch(e){$('#err').textContent=e.message}busy=0}
+const done=o=>modal(`<div class="center"><h2>धन्यवाद! Thank you!</h2><p><span class="pill">${esc(o.status)}</span></p></div><div class="ord"><b>Order ID: ${esc(o.ref)}</b><br>${new Date(o.created).toLocaleString('en-IN')}<hr style="margin:8px 0;border:0;border-top:1px solid var(--sand)">${o.items.map(i=>`${esc(i.name)} ${wl(i.w)} × ${i.q} = ${R(i.price*i.q)}`).join('<br>')}<div class="tot"><span>Total</span><span>${R(o.total)}</span></div>Payment reference (UTR): <b>${esc(o.utr)}</b><br>Paid to UPI ID: <b>${esc(CFG.upi)}</b><br><br>Deliver to: <b>${esc(o.name)}</b> · ${esc(o.mobile)}<br>${esc(o.address)}</div><div class="note">Your order is confirmed after we verify the payment. Please save your Order ID.</div><div class="center"><button class="btn" onclick="showOrders()">Track my order</button> <a class="btn o" target="_blank" rel="noopener" href="https://wa.me/${esc(CFG.wa)}?text=${encodeURIComponent('Hi, my order ID is '+o.ref)}">WhatsApp us</a></div>`);
+const FLOW=['Awaiting Payment','Payment Verification Pending','Confirmed','Packed','Shipped','Delivered'];
+async function showOrders(){modal('<h2>My orders</h2><div id="ol">Loading…</div><hr style="margin:14px 0;border:0;border-top:1px solid var(--sand)"><b>Track another order</b><input id="tm" placeholder="Mobile number" inputmode="numeric" maxlength="15"><input id="tr" placeholder="Order ID (e.g. MNXXXX)"><button class="btn o" onclick="trackOne()">Track</button>');
+ const by={};mine.forEach(o=>(by[o.mobile]??=[]).push(o.ref));let all=[];for(const m in by)try{all=all.concat(await api('/api/track',{mobile:m,refs:by[m]}))}catch{}renderOrders(all)}
+async function trackOne(){try{const l=await api('/api/track',{mobile:$('#tm').value.trim(),refs:[$('#tr').value.trim().toUpperCase()]});if(!l.length)throw new Error('No order found for these details.');if(!mine.some(o=>o.ref===l[0].ref)){mine.push({ref:l[0].ref,mobile:l[0].mobile});ls('mno',JSON.stringify(mine))}renderOrders(l)}catch(e){alert(e.message)}}
+let OL={};function renderOrders(l){OL=Object.fromEntries(l.map(o=>[o.ref,o]));$('#ol').innerHTML=l.length?l.map(o=>{const s=FLOW.indexOf(o.status);return `<div class="ord"><b>${o.ref}</b> · ${R(o.total)} · ${new Date(o.created).toLocaleDateString('en-IN')}<br><span class="pill">${o.status}</span>${o.utr?`<div>UTR: <b>${esc(o.utr)}</b></div>`:''}<div>${o.items.map(i=>`${esc(i.name)} ${wl(i.w)} × ${i.q}`).join('<br>')}</div>${o.status==='Cancelled'?'':`<div style="margin-top:6px;font-size:.78rem">${FLOW.map((f,i)=>`<span style="opacity:${i<=s?1:.35}">${i<=s?'●':'○'} ${f}</span>`).join('<br>')}</div>`}${o.pay_status==='Unpaid'||o.pay_status==='Rejected'?`<button class="btn" style="margin-top:8px" onclick="pay(OL['${o.ref}'])">${o.pay_status==='Rejected'?'Payment not found, pay again':'Complete payment'}</button>`:''}</div>`}).join(''):'<p>No orders yet on this device.</p>'}
+(async()=>{CFG=await api('/api/config');$('#wa').href=`https://wa.me/${CFG.wa}?text=${encodeURIComponent('Hi M/N (Maa Ka Nasta), I need help with my order.')}`;P=await api('/api/products');draw()})();
+</script></body></html>
